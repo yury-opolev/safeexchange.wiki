@@ -9,7 +9,7 @@
   1. Go to Azure portal, an click **'+ Create a resource'**. On a **New** page type **'keyvault'**, and choose **'Key Vault'**. Click **'Create'** button.
   2. Give it a **Name**, and click **'Review and create'** button. Then click **'Create'**. It will take some time to deploy that resource. After it is deployed, click **'Go to resource'** button.
   3. In a newly create Azure Key Vault, go to **'Access Policies'**. Choose **'Permission Model'** - **'Azure role-based access control (preview)'**. Click **'Save'**.
-  4. Now Azure Key Vault is setup to use as Safe Exchange secrets storage.
+  4. Now Azure Key Vault is setup to use as Safe Exchange secrets storage. Note down **'Vault URI'** on **'Overview'** section.
 
 **Azure Function App** setup:
   1. Go to Azure portal, an click **'+ Create a resource'**. On a **New** page type **'function'**, and choose **'Function App'**. Click **'Create'** button.
@@ -17,5 +17,5 @@
   3. In a newly create Azure Function App, go to **'Authentication / Authorization'**, and set **'App Service Authentication'** **'On'**. Set **'Action to take when request is not authenticated'** to **'Login with Azure Active Directory'**. Click on **'Azure Active Directory'** line, set **'Advanced'** in **'Management mode'**. Set 'Client Id' value to Azure AD App **'Client Id'**, registered as a prerequisite ( [How to set it up](https://github.com/yury-opolev/safeexchange/wiki/Initial-Setup-of-Azure-AD-Application-for-SafeExchange) ). Click **'Ok'**. Then click **'Save'**.
   4. Open **'Identity'** section. On a **'System Assigned'** tab, set **'Status'** **'On'**. Click **'Save'**. After Managed Identity is created, **'Azure role assignments'** button will appear. Click it.
   5. On **'Azure role assignments'** page, click **'+ Add role assignment'**. Set **'Scope'** to **'Key Vault'**. In a **'Resource'** field, select your Key Vault. In a 'Role' field, select **'Key Vault Secrets Officer'**. Click 'Save'.
-
+  6. Go to your Azure Function App page again. In a **'Configuration'** section, add a new **Application Setting**. Give it a name **'STORAGE_KEYVAULT_BASEURI'** and a value of the Key Vault **'Vault URI'** (can be seen on Azure Key Vault's **'Overview'** page).
 
