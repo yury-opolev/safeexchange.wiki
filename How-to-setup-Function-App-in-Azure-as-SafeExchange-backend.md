@@ -14,7 +14,8 @@
 **Azure Function App** setup:
   1. Go to Azure portal, an click **'+ Create a resource'**. On a **New** page type **'function'**, and choose **'Function App'**. Click **'Create'** button.
   2. Give it a **Function App name**, select **'Runtime Stack'** as **'.NET Core'**, set **'Version'** to **'3.1'**, and click **'Review and create'** button. Then click **'Create'**. It will take some time to deploy that resource. After it is deployed, click **'Go to resource'** button.
-  3. In a newly create Azure Function App, go to **'Authentication / Authorization'**, and set **'App Service Authentication'** **'On'**. Set **'Action to take when request is not authenticated'** to **'Login with Azure Active Directory'**. Click on **'Azure Active Directory'** line, set **'Advanced'** in **'Management mode'**. Set 'Client Id' value to Azure AD App **'Client Id'**, registered as a prerequisite ( [How to set it up](https://github.com/yury-opolev/safeexchange/wiki/Initial-Setup-of-Azure-AD-Application-for-SafeExchange) ). Click Ok.
-
+  3. In a newly create Azure Function App, go to **'Authentication / Authorization'**, and set **'App Service Authentication'** **'On'**. Set **'Action to take when request is not authenticated'** to **'Login with Azure Active Directory'**. Click on **'Azure Active Directory'** line, set **'Advanced'** in **'Management mode'**. Set 'Client Id' value to Azure AD App **'Client Id'**, registered as a prerequisite ( [How to set it up](https://github.com/yury-opolev/safeexchange/wiki/Initial-Setup-of-Azure-AD-Application-for-SafeExchange) ). Click **'Ok'**. Then click **'Save'**.
+  4. Open **'Identity'** section. On a **'System Assigned'** tab, set **'Status'** **'On'**. Click **'Save'**. After Managed Identity is created, **'Azure role assignments'** button will appear. Click it.
+  5. On **'Azure role assignments'** page, click **'+ Add role assignment'**. Set **'Scope'** to **'Key Vault'**. In a **'Resource'** field, select your Key Vault. In a 'Role' field, select **'Key Vault Secrets Officer'**. Click 'Save'.
 
 
