@@ -18,4 +18,5 @@
   4. Open **'Identity'** section. On a **'System Assigned'** tab, set **'Status'** **'On'**. Click **'Save'**. After Managed Identity is created, **'Azure role assignments'** button will appear. Click it.
   5. On **'Azure role assignments'** page, click **'+ Add role assignment'**. Set **'Scope'** to **'Key Vault'**. In a **'Resource'** field, select your Key Vault. In a 'Role' field, select **'Key Vault Secrets Officer'**. Click 'Save'.
   6. Go to your Azure Function App page again. In a **'Configuration'** section, add a new **Application Setting**. Give it a name **'STORAGE_KEYVAULT_BASEURI'** and a value of the Key Vault **'Vault URI'** (can be seen on Azure Key Vault's **'Overview'** page).
+  7. Go to **'CORS'** section, and add **'https://localhost:44317'** value to the list. This is needed for local development. Later we will add Web client URL here as well.
 
